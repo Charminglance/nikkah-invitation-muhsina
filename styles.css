@@ -146,6 +146,46 @@ button { font: inherit; color: inherit; }
   border-color: var(--gold-soft);
 }
 
+/* ---------- Music toggle ---------- */
+
+.music-toggle {
+  position: fixed;
+  top: calc(clamp(.9rem, 2.4vw, 1.4rem) + env(safe-area-inset-top, 0px));
+  right: clamp(.9rem, 2.4vw, 1.4rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 246, .92);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -16px rgba(120, 70, 15, .7);
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease, transform .3s var(--ease);
+}
+.music-toggle:hover {
+  border-color: var(--gold-deep);
+  transform: translateY(-2px);
+}
+.music-toggle svg { flex: none; }
+.music-toggle[aria-pressed="true"] {
+  color: #FFF9EE;
+  border-color: transparent;
+  background: linear-gradient(135deg, #EF8531 0%, #DE6318 55%, #C9500F 100%);
+}
+.music-toggle[aria-pressed="true"] svg { animation: musicPulse 1.6s ease-in-out infinite; }
+
+@keyframes musicPulse {
+  50% { transform: scale(1.18); }
+}
+
 /* =========================================================
    Curtain (opening screen)
    ========================================================= */

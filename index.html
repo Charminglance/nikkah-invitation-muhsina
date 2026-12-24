@@ -38,6 +38,11 @@
 
   <div id="page">
 
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <span id="musicToggleLabel">Music off</span>
+    </button>
+
     <!-- ============ Hero ============ -->
     <header class="hero" id="home">
       <div class="hero__decor hero__decor--bl" aria-hidden="true"><img src="assets/floral-corner.svg" alt=""></div>
@@ -277,6 +282,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
   <script src="script.js"></script>
 </body>

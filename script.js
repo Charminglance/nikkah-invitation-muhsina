@@ -10,13 +10,54 @@
   var openBtn = document.getElementById('openInvite');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Background music ---------- */
+  var music = document.getElementById('bgMusic');
+  var musicToggle = document.getElementById('musicToggle');
+  var musicLabel = document.getElementById('musicToggleLabel');
+
+  function syncMusicUi() {
+    if (!music || !musicToggle || !musicLabel) return;
+    var playing = !music.paused && !music.ended;
+    musicToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    musicToggle.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+    musicLabel.textContent = playing ? 'Music on' : 'Music off';
+  }
+
+  function playMusic() {
+    if (!music) return;
+    var attempt = music.play();
+    if (attempt && typeof attempt.then === 'function') {
+      attempt.then(syncMusicUi, syncMusicUi);
+    } else {
+      syncMusicUi();
+    }
+  }
+
+  if (music) {
+    music.volume = 0.7;
+    music.addEventListener('play', syncMusicUi);
+    music.addEventListener('pause', syncMusicUi);
+    music.addEventListener('ended', syncMusicUi);
+    syncMusicUi();
+    if (musicToggle) {
+      musicToggle.addEventListener('click', function () {
+        if (music.paused) {
+          playMusic();
+        } else {
+          music.pause();
+        }
+      });
+    }
+  }
+
   /* ---------- Opening curtain ---------- */
-  function openCurtain(instant) {
+  function openCurtain(instant, withMusic) {
     body.classList.remove('is-locked');
     body.classList.add('is-open');
     curtain.classList.add('is-open');
     curtain.setAttribute('aria-hidden', 'true');
     if (page) page.removeAttribute('inert');
+    if (withMusic) playMusic();
     if (instant) {
       curtain.hidden = true;
     } else {
@@ -25,12 +66,13 @@
   }
 
   if (reduceMotion || window.location.hash) {
-    openCurtain(true);
+    openCurtain(true, false);
+    playMusic();
   } else {
     if (page) page.setAttribute('inert', '');
     openBtn.focus({ preventScroll: true });
     openBtn.addEventListener('click', function () {
-      openCurtain(false);
+      openCurtain(false, true);
       var arch = document.querySelector('.arch');
       if (arch) {
         arch.setAttribute('tabindex', '-1');
