@@ -153,10 +153,13 @@
     };
   }
 
-  function spawnSealBurst(cx, cy) {
+  function spawnSealBurst(cx, cy, count) {
     if (!ctx) return;
-    for (var i = 0; i < 48; i++) {
-      var angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.22;
+    canvas.classList.add('is-bursting');
+    window.setTimeout(function () { canvas.classList.remove('is-bursting'); }, 2200);
+    var total = count || 48;
+    for (var i = 0; i < total; i++) {
+      var angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.22;
       var speed = 2.4 + Math.random() * 6.8;
       var isGold = i % 3 === 0;
       var pal = PETALS[i % PETALS.length];
@@ -172,10 +175,10 @@
         vrot: (Math.random() - 0.5) * 0.14,
         tilt: Math.random() * Math.PI,
         vtilt: 0.08 + Math.random() * 0.07,
-        color: isGold ? '#F2D898' : pal.fill,
-        hi: isGold ? '#FFFFFF' : pal.hi,
+        color: isGold ? '#F9B742' : pal.fill,
+        hi: isGold ? '#FFF8DE' : pal.hi,
         life: 1,
-        decay: 0.0075 + Math.random() * 0.007
+        decay: 0.008 + Math.random() * 0.007
       });
     }
   }
@@ -399,9 +402,12 @@
     revealEls.forEach(function (el) { revealObs.observe(el); });
   }
 
-  /* ---------- rAF Scroll Progress Thread & Parallax ---------- */
+  /* ---------- rAF Scroll Progress Thread, Parallax, Postcard 3D Settle & Chapter Rail ---------- */
   var threadFill = document.getElementById('scrollThreadFill');
   var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var scrollTiltEls = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-tilt]'));
+  var railLinks = Array.prototype.slice.call(document.querySelectorAll('.chapter-rail a'));
+  var chapterIds = railLinks.map(function (a) { return document.getElementById(a.getAttribute('data-chapter')); });
   var lastScrollY = window.scrollY || 0;
   var scrollRaf = null;
 
@@ -417,15 +423,37 @@
       threadFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / maxScroll)).toFixed(4) + ')';
     }
 
+    if (railLinks.length) {
+      var midLine = window.innerHeight * 0.42;
+      var activeIdx = 0;
+      for (var c = 0; c < chapterIds.length; c++) {
+        var sec = chapterIds[c];
+        if (sec && sec.getBoundingClientRect().top <= midLine) activeIdx = c;
+      }
+      for (var d = 0; d < railLinks.length; d++) {
+        railLinks[d].classList.toggle('is-active', d === activeIdx);
+      }
+    }
+
     if (!reduceMotion && parallaxEls.length) {
       var mid = window.innerHeight * 0.5;
-      var damp = window.innerWidth < 768 ? 0.45 : 1;
+      var damp = window.innerWidth < 768 ? 0.42 : 1;
       for (var i = 0; i < parallaxEls.length; i++) {
         var el = parallaxEls[i];
         var speed = (parseFloat(el.getAttribute('data-parallax')) || 0) * damp;
         var rect = el.getBoundingClientRect();
-        var shift = Math.max(-46, Math.min(46, (rect.top + rect.height * 0.5 - mid) * speed));
+        var shift = Math.max(-44, Math.min(44, (rect.top + rect.height * 0.5 - mid) * speed));
         el.style.setProperty('--py', shift.toFixed(1) + 'px');
+      }
+    }
+
+    if (!reduceMotion && scrollTiltEls.length && window.innerWidth > 860) {
+      var winMid = window.innerHeight * 0.5;
+      for (var t = 0; t < scrollTiltEls.length; t++) {
+        var te = scrollTiltEls[t];
+        var tr = te.getBoundingClientRect();
+        var dist = Math.max(-1, Math.min(1, (tr.top + tr.height * 0.5 - winMid) / window.innerHeight));
+        te.style.setProperty('--map-rx', (dist * 9).toFixed(2) + 'deg');
       }
     }
   }
@@ -438,21 +466,49 @@
   /* ---------- Pointer 3D Tilt on Couple Keepsake Cards ---------- */
   if (isPointerFine && !reduceMotion) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-tilt]'), function (card) {
-      var baseRot = card.classList.contains('cascade-card--bride') ? -2.4 : 2.3;
-      var baseX = card.classList.contains('cascade-card--bride') ? 18 : -18;
+      var isBride = card.classList.contains('cascade-card--bride');
+      var baseRot = isBride ? -2.2 : 2.2;
+      var baseX = isBride ? 12 : -12;
+      var baseY = isBride ? -16 : 16;
       card.addEventListener('pointermove', function (e) {
         if (!card.classList.contains('is-in') || window.innerWidth <= 860) return;
         var r = card.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
         card.style.transform =
-          'perspective(1000px) translateX(' + baseX + 'px) rotate(' + (baseRot * 0.4) + 'deg) rotateY(' +
-          (px * 8).toFixed(2) + 'deg) rotateX(' + (-py * 7).toFixed(2) + 'deg) translateY(-6px)';
+          'perspective(1000px) translateX(' + baseX + 'px) translateY(' + (baseY - 6) + 'px) rotate(' + (baseRot * 0.4) + 'deg) rotateY(' +
+          (px * 8).toFixed(2) + 'deg) rotateX(' + (-py * 7).toFixed(2) + 'deg)';
       });
       card.addEventListener('pointerleave', function () {
         card.style.transform = '';
       });
     });
+
+    /* Pointer-tracked specular sunlight sheen across stationery plates */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sheen]'), function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+      });
+    });
+
+    /* Subtle 3D tilt on closed envelope before opening */
+    var envTilt = document.querySelector('[data-env-tilt]');
+    if (envTilt && envStage) {
+      envStage.addEventListener('pointermove', function (e) {
+        if (isAnimatingOpen || envStage.hidden) return;
+        var px = e.clientX / window.innerWidth - 0.5;
+        var py = e.clientY / window.innerHeight - 0.5;
+        envTilt.style.animation = 'none';
+        envTilt.style.transform =
+          'perspective(1600px) rotateY(' + (px * 10).toFixed(2) + 'deg) rotateX(' + (-py * 8).toFixed(2) + 'deg)';
+      });
+      envStage.addEventListener('pointerleave', function () {
+        if (isAnimatingOpen) return;
+        envTilt.style.transform = '';
+      });
+    }
 
     /* Subtle 3D gyroscopic pointer tilt on wreath medallions */
     Array.prototype.forEach.call(document.querySelectorAll('[data-tilt-3d]'), function (el) {
@@ -466,6 +522,18 @@
       el.addEventListener('pointerleave', function () {
         el.style.transform = '';
       });
+    });
+  }
+
+  /* ---------- Interactive "Say Ameen" Blessing Moment ---------- */
+  var ameenBtn = document.getElementById('sayAmeenBtn');
+  if (ameenBtn) {
+    ameenBtn.addEventListener('click', function () {
+      var r = ameenBtn.getBoundingClientRect();
+      spawnSealBurst(r.left + r.width / 2, r.top + r.height / 2, 34);
+      ameenBtn.textContent = 'Ameen';
+      toast('Ameen. Thank you for your heartfelt prayers.');
+      window.setTimeout(function () { ameenBtn.textContent = 'Say Ameen'; }, 4200);
     });
   }
 
