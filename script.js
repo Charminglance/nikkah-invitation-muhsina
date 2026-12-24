@@ -102,11 +102,11 @@
   var scrollWind = 0;
 
   var PETALS = [
-    { fill: '#B6203A', hi: '#DF4E66' },
-    { fill: '#8E142B', hi: '#C2324B' },
-    { fill: '#F9ECEE', hi: '#FFFFFF' },
-    { fill: '#FFFFFF', hi: '#F4DFE2' },
-    { fill: '#E3B9C1', hi: '#FAF0F2' }
+    { fill: '#EB590D', hi: '#FF8A45' },
+    { fill: '#C94105', hi: '#F26B29' },
+    { fill: '#FDFBEF', hi: '#FFFFFF' },
+    { fill: '#FFFFFF', hi: '#F6EED4' },
+    { fill: '#F7C98A', hi: '#FFF3D4' }
   ];
 
   function resizeCanvas() {
@@ -414,7 +414,7 @@
 
     if (threadFill) {
       var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      threadFill.style.width = Math.max(0, Math.min(100, (y / maxScroll) * 100)).toFixed(2) + '%';
+      threadFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / maxScroll)).toFixed(4) + ')';
     }
 
     if (!reduceMotion && parallaxEls.length) {
