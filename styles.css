@@ -640,15 +640,26 @@ body.is-locked .petal-canvas,
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(125deg, transparent 22%, var(--white-highlight) 48%, transparent 62%);
-  background-size: 240% 240%;
-  animation: sealShine 3.6s var(--ease-silk) infinite;
+  overflow: hidden;
   pointer-events: none;
 }
 
+.wax-seal__shine::before {
+  content: "";
+  position: absolute;
+  top: -35%;
+  left: -35%;
+  width: 65%;
+  height: 170%;
+  background: linear-gradient(90deg, transparent 0%, var(--white-highlight) 50%, transparent 100%);
+  opacity: 0.42;
+  transform: translate3d(-120%, 0, 0) rotate(26deg);
+  animation: sealShine 4.2s var(--ease-silk) infinite;
+}
+
 @keyframes sealShine {
-  0%, 100% { background-position: 160% 160%; }
-  50% { background-position: -30% -30%; }
+  0%, 30% { transform: translate3d(-120%, 0, 0) rotate(26deg); }
+  70%, 100% { transform: translate3d(260%, 0, 0) rotate(26deg); }
 }
 
 .js .letter-card {
@@ -740,6 +751,7 @@ body.is-locked .petal-canvas,
     var(--vermilion) 72%,
     var(--vermilion-deep) 100%
   );
+  background-repeat: no-repeat;
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -943,6 +955,7 @@ body.is-locked .petal-canvas,
   position: absolute;
   inset: 0;
   background: linear-gradient(125deg, transparent 28%, var(--sheen-gold) 50%, transparent 72%);
+  background-repeat: no-repeat;
   background-size: 240% 240%;
   animation: velvetDrift 14s var(--ease-silk) infinite;
   pointer-events: none;
@@ -1301,7 +1314,7 @@ body.is-locked .petal-canvas,
   margin-top: -1px;
 }
 
-.footer-sheen { position: absolute; inset: 0; background: linear-gradient(125deg, transparent 30%, var(--sheen-gold) 50%, transparent 70%); background-size: 260% 260%; animation: velvetDrift 14s var(--ease-silk) infinite; pointer-events: none; }
+.footer-sheen { position: absolute; inset: 0; background: linear-gradient(125deg, transparent 30%, var(--sheen-gold) 50%, transparent 70%); background-repeat: no-repeat; background-size: 260% 260%; animation: velvetDrift 14s var(--ease-silk) infinite; pointer-events: none; }
 
 .footer-wreath { position: relative; width: clamp(148px, 22vw, 198px); aspect-ratio: 1; margin: 0 auto 20px; display: grid; place-items: center; perspective: 900px; transform-style: preserve-3d; transition: transform 0.35s var(--ease-silk); }
 .footer-wreath__img { width: 100%; height: 100%; object-fit: contain; animation: slowSpin 42s linear infinite; filter: drop-shadow(0 16px 26px var(--navy-shadow-lg)); }

@@ -68,16 +68,54 @@
   }
 
   if (music) {
+    var wasPlayingBeforeHide = false;
+    var userPausedMusic = false;
+
     music.addEventListener('play', syncMusicUi);
     music.addEventListener('pause', syncMusicUi);
     music.addEventListener('ended', syncMusicUi);
     syncMusicUi();
+
     if (musicToggle) {
       musicToggle.addEventListener('click', function () {
-        if (music.paused) playMusic();
-        else pauseMusic();
+        if (music.paused) {
+          userPausedMusic = false;
+          playMusic();
+        } else {
+          userPausedMusic = true;
+          wasPlayingBeforeHide = false;
+          pauseMusic();
+        }
       });
     }
+
+    // Automatically pause when the browser is minimized or tab is hidden,
+    // and smoothly resume when the guest returns (unless manually muted).
+    function pauseForBackground() {
+      if (!music.paused && !music.ended) {
+        wasPlayingBeforeHide = true;
+        if (fadeRaf) cancelAnimationFrame(fadeRaf);
+        music.pause();
+        syncMusicUi();
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        pauseForBackground();
+      } else if (wasPlayingBeforeHide && !userPausedMusic) {
+        wasPlayingBeforeHide = false;
+        playMusic();
+      }
+    });
+
+    window.addEventListener('pagehide', pauseForBackground);
+    window.addEventListener('blur', function () {
+      // Extra guard for desktop/mobile app switching where visibilitychange can lag
+      window.setTimeout(function () {
+        if (document.hidden) pauseForBackground();
+      }, 120);
+    });
   }
 
   /* ---------- Toast ---------- */
