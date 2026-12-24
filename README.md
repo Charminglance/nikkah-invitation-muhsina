@@ -1,20 +1,14 @@
 <div align="center">
 
-<p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<h1>Digital Nikah Invitation Template</h1>
 
-<h1>Muhsina &amp; Aqheel Ahamed</h1>
-
-<p><em>A red, white, and champagne-gold digital Nikah invitation.</em></p>
+<p><em>A red, white, and champagne-gold static web invitation with a 3D envelope opening and editorial layout.</em></p>
 
 <p>
-  <img alt="Date" src="https://img.shields.io/badge/Nikah-28%20December%202026-6B0F21?style=flat-square&labelColor=FAF4F3">
-  <img alt="Time" src="https://img.shields.io/badge/Time-11%3A30%20AM%20IST-9E1B32?style=flat-square&labelColor=FAF4F3">
-  <img alt="Hijri" src="https://img.shields.io/badge/Hijri-19%20Rajab%201448%20AH-C89B4B?style=flat-square&labelColor=FAF4F3">
-  <img alt="Stack" src="https://img.shields.io/badge/Stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-2A1015?style=flat-square&labelColor=FAF4F3">
-</p>
-
-<p>
-  <strong>Monday, 28 December 2026</strong> &nbsp;·&nbsp; <strong>MKM Convention Centre, Aloor, Kerala</strong>
+  <img alt="Stack" src="https://img.shields.io/badge/Stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-6B0F21?style=flat-square&labelColor=FAF4F3">
+  <img alt="Palette" src="https://img.shields.io/badge/Theme-Crimson%20%26%20Ivory-9E1B32?style=flat-square&labelColor=FAF4F3">
+  <img alt="Build" src="https://img.shields.io/badge/Build-None%20Required-C89B4B?style=flat-square&labelColor=FAF4F3">
+  <img alt="Responsive" src="https://img.shields.io/badge/Layout-Mobile%20First-2A1015?style=flat-square&labelColor=FAF4F3">
 </p>
 
 </div>
@@ -23,22 +17,22 @@
 
 ## Features
 
-- **5-Act 3D Envelope Opening:** Tap the gold heart wax seal and watch the petals burst out, the top flap fold back to reveal a crimson damask liner, the letter slide clear of the pocket, and the whole scene dissolve into the invitation. Guests can also skip the intro or replay it from the footer.
-- **Editorial Layout:** Combines double-bezel cards, a deep crimson *Surah Ar-Rum (30:21)* section, tilted keepsake couple cards with hover tilt, a wooden embroidery hoop for the wedding date, a framed postcard map, and scattered postage-stamp countdown tiles that flip on each tick.
-- **Embroidered Floral Artwork:** Custom transparent WebP corner bows, rose sprays, a rotating wreath, and a vine divider made to sit cleanly on both ivory linen and deep crimson.
-- **Subtle Motion & Music:** Drifting silk petals and gold motes react to scroll speed, paired with gentle parallax, a top scroll progress line, soft paper grain, and looping background audio (`song.mp3`) with fade-in/out and an equalizer toggle.
-- **Guest Utilities:** Live IST countdown, embedded Google Map with directions, `.ics` calendar download, copy venue link, WhatsApp sharing, and Web Share API support.
-- **Static & Accessible:** Plain HTML, CSS, and JavaScript with no build step. Responsive on phones and desktops, keyboard-friendly, and respectful of `prefers-reduced-motion`.
+- **5-Act 3D Envelope Opening:** Tap the gold heart wax seal to trigger a petal burst, fold open the linen flap (revealing a crimson damask liner), draw the inner letter card clear of the pocket, and dissolve into the main page. Includes skip and replay controls.
+- **Editorial Layout:** Mixes double-bezel cards, a deep crimson Quranic verse band, tilted overlapping couple cards with pointer hover tilt, a wooden embroidery hoop date frame, a tilted postcard map, and scattered postage-stamp countdown tiles with flip ticks.
+- **Embroidered Floral Artwork:** Transparent WebP corner bows, rose sprays, a rotating circular wreath, and a vine divider made to sit cleanly over both ivory linen and deep crimson.
+- **Motion & Background Audio:** Scroll-velocity-reactive canvas petals and gold motes, subtle parallax, a top scroll progress line, light paper grain, and looping background audio (`song.mp3`) with smooth fade-in/out and an equalizer toggle.
+- **Built-in Utilities:** Live countdown timer, Google Maps embed and directions button, `.ics` calendar download, copy venue link, WhatsApp share, and Web Share API fallback.
+- **Static & Accessible:** Plain HTML, CSS, and JavaScript with no frameworks or build tools. Responsive on phones and desktops, keyboard-friendly, and respectful of `prefers-reduced-motion`.
 
 ---
 
-## Color Palette
+## Color System
 
-Every color is defined in `:root` at the top of [`styles.css`](styles.css), so tweaking the shade of red takes one edit.
+All colors live in `:root` at the top of [`styles.css`](styles.css), so changing the theme takes one quick edit.
 
 | Swatch | Name | Used For | Hex |
 | :--- | :--- | :--- | :--- |
-| ![#9E1B32](https://img.shields.io/badge/-%20-9E1B32?style=flat-square) | **Bridal Crimson** | Primary accents, script names, buttons | `#9E1B32` |
+| ![#9E1B32](https://img.shields.io/badge/-%20-9E1B32?style=flat-square) | **Bridal Crimson** | Primary accents, script headings, buttons | `#9E1B32` |
 | ![#6B0F21](https://img.shields.io/badge/-%20-6B0F21?style=flat-square) | **Velvet Wine** | Envelope stage, verse band, footer | `#6B0F21` |
 | ![#FFFDFB](https://img.shields.io/badge/-%20-FFFDFB?style=flat-square) | **Silk Ivory** | Letterpress cards and main stationery | `#FFFDFB` |
 | ![#FAF4F3](https://img.shields.io/badge/-%20-FAF4F3?style=flat-square) | **Pearl Linen** | Soft outer paper background | `#FAF4F3` |
@@ -47,31 +41,30 @@ Every color is defined in `:root` at the top of [`styles.css`](styles.css), so t
 
 ---
 
-## Event Details
+## Typography
 
-| | |
-| :--- | :--- |
-| **Bride** | **Muhsina**, D/o Sidheek &amp; Safiya, Koppath House, Thrithala, Palakkad |
-| **Groom** | **Aqheel Ahamed**, S/o Mr. Abdul Rahim &amp; Mrs. Zeenath, Thalappil House, Nilambur R.S, Malappuram |
-| **Date &amp; Time** | Monday, 28 December 2026 *(19 Rajab 1448 AH)* at **11:30 AM IST** |
-| **Venue** | [MKM Convention Centre, Aloor, Kerala](https://www.google.com/maps/search/?api=1&query=MKM%20Convention%20Centre%2C%20Aloor) |
-| **Sharing Happiness** | Mufeeda &amp; Najeeha |
+Loaded via Google Fonts:
+
+- **Script:** `Great Vibes` for couple names and section titles
+- **Arabic:** `Amiri` for Bismillah, Quranic verse, and Dua
+- **Serif:** `Cormorant Garamond` for dates, numbers, translations, and family details
+- **UI Sans:** `Jost` for small tracked labels and buttons
 
 ---
 
 ## Project Structure
 
 ```text
-nikkah-invitation-muhsina/
-├── index.html                        # Invitation markup and 5-act envelope stage
-├── styles.css                        # Palette variables, editorial layout, animations
-├── script.js                         # Envelope timing, petals, parallax, countdown, ICS, sharing
-├── song.mp3                          # Looping background track
+.
+├── index.html                        # Markup for envelope stage and all invitation bands
+├── styles.css                        # Theme tokens, editorial layout, and motion rules
+├── script.js                         # Opening sequence, petals, parallax, countdown, ICS, share
+├── song.mp3                          # Optional looping background audio
 └── assets/
-    ├── favicon.svg                   # Crimson and gold M&A monogram icon
-    ├── floral-corner-top.webp        # Embroidered corner bow and crimson rose vine
-    ├── floral-bottom-spray.webp      # Symmetrical rose and ivory lace spray
-    ├── floral-wreath.webp            # Circular wreath for verse band and footer
+    ├── favicon.svg                   # Monogram icon
+    ├── floral-corner-top.webp        # Embroidered corner bow and vine
+    ├── floral-bottom-spray.webp      # Symmetrical rose and lace spray
+    ├── floral-wreath.webp            # Circular wreath for dark and light sections
     └── floral-divider.webp           # Horizontal vine divider
 ```
 
@@ -79,7 +72,7 @@ nikkah-invitation-muhsina/
 
 ## Run Locally
 
-No build tools or dependencies needed.
+No build step or package installs needed.
 
 ```bash
 git clone https://github.com/Charminglance/nikkah-invitation-muhsina.git
@@ -92,18 +85,10 @@ Open `http://localhost:8000` in your browser.
 
 ---
 
-## Customization
+## Adapt It for Your Own Event
 
-- **Colors:** Change the `:root` variables at the top of [`styles.css`](styles.css).
-- **Countdown:** Update `NIKAH_UTC` in [`script.js`](script.js) (`Date.UTC(2026, 11, 28, 6, 0, 0)` equals 11:30 AM IST).
-- **Music:** Swap [`song.mp3`](song.mp3) with any audio file of the same name.
-- **Deploy:** Push `main` to **GitHub Pages**, **Vercel**, or **Netlify** with no build command.
-
----
-
-<div align="center">
-
-<p><em>بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</em></p>
-<p><sub>With love, from both families · 28 December 2026</sub></p>
-
-</div>
+1. **Copy & Venue:** Replace the names, family lines, date, Hijri date, and Google Maps embed URL in [`index.html`](index.html).
+2. **Colors:** Edit the `:root` variables at the top of [`styles.css`](styles.css) to match any palette.
+3. **Countdown & Calendar:** Update `NIKAH_UTC`, `buildIcs()`, `shareText`, and the copy-venue text in [`script.js`](script.js).
+4. **Audio:** Swap [`song.mp3`](song.mp3) with your own track (keep the same filename or update the `<audio>` tag).
+5. **Deploy:** Host directly from `main` on **GitHub Pages**, **Vercel**, or **Netlify** with no build command.
