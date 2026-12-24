@@ -2,13 +2,13 @@
 
 <h1>Digital Nikah Invitation Template</h1>
 
-<p><em>A red, white, and champagne-gold static web invitation with a 3D envelope opening and editorial layout.</em></p>
+<p><em>A warm cream, vermilion, sunlit gold, and midnight navy static web invitation with a 3D envelope opening and editorial layout.</em></p>
 
 <p>
-  <img alt="Stack" src="https://img.shields.io/badge/Stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-6B0F21?style=flat-square&labelColor=FAF4F3">
-  <img alt="Palette" src="https://img.shields.io/badge/Theme-Crimson%20%26%20Ivory-9E1B32?style=flat-square&labelColor=FAF4F3">
-  <img alt="Build" src="https://img.shields.io/badge/Build-None%20Required-C89B4B?style=flat-square&labelColor=FAF4F3">
-  <img alt="Responsive" src="https://img.shields.io/badge/Layout-Mobile%20First-2A1015?style=flat-square&labelColor=FAF4F3">
+  <img alt="Stack" src="https://img.shields.io/badge/Stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-21233B?style=flat-square&labelColor=FDFBEF">
+  <img alt="Palette" src="https://img.shields.io/badge/Theme-Vermilion%20%26%20Cream-EB590D?style=flat-square&labelColor=FDFBEF">
+  <img alt="Build" src="https://img.shields.io/badge/Build-None%20Required-F9B742?style=flat-square&labelColor=21233B">
+  <img alt="Responsive" src="https://img.shields.io/badge/Layout-Mobile%20First-6F8B3F?style=flat-square&labelColor=FDFBEF">
 </p>
 
 </div>
@@ -17,27 +17,28 @@
 
 ## Features
 
-- **5-Act 3D Envelope Opening:** Tap the gold heart wax seal to trigger a petal burst, fold open the linen flap (revealing a crimson damask liner), draw the inner letter card clear of the pocket, and dissolve into the main page. Includes skip and replay controls.
-- **Editorial Layout:** Mixes double-bezel cards, a deep crimson Quranic verse band, tilted overlapping couple cards with pointer hover tilt, a wooden embroidery hoop date frame, a tilted postcard map, and scattered postage-stamp countdown tiles with flip ticks.
-- **Embroidered Floral Artwork:** Transparent WebP corner bows, rose sprays, a rotating circular wreath, and a vine divider made to sit cleanly over both ivory linen and deep crimson.
-- **Motion & Background Audio:** Scroll-velocity-reactive canvas petals and gold motes, subtle parallax, a top scroll progress line, light paper grain, and looping background audio (`song.mp3`) with smooth fade-in/out and an equalizer toggle.
+- **5-Act 3D Envelope Opening:** Tap the gold heart wax seal to trigger a petal burst, fold open the linen flap (revealing a navy-and-gold damask liner), draw the inner letter card clear of the pocket, and dissolve into the main page. Includes skip and replay controls.
+- **Editorial Layout:** Combines clean paper cards, a midnight navy Quranic verse band, tilted overlapping couple cards with pointer hover tilt, a wooden embroidery hoop date frame, a tilted postcard map, and scattered postage-stamp countdown tiles with flip ticks.
+- **Embroidered Floral Artwork:** Transparent WebP corner bows, rose sprays, a rotating circular wreath, and a vine divider tinted to match the vermilion, ivory, gold, and olive palette.
+- **Motion & Background Audio:** Scroll-velocity-reactive canvas petals and gold motes, subtle parallax, a GPU-accelerated scroll progress line, light paper grain, and looping background audio (`song.mp3`) with smooth fade-in/out and an equalizer toggle.
 - **Built-in Utilities:** Live countdown timer, Google Maps embed and directions button, `.ics` calendar download, copy venue link, WhatsApp share, and Web Share API fallback.
-- **Static & Accessible:** Plain HTML, CSS, and JavaScript with no frameworks or build tools. Responsive on phones and desktops, keyboard-friendly, and respectful of `prefers-reduced-motion`.
+- **Static & Accessible:** Plain HTML, CSS, and JavaScript with no frameworks or build tools. Single-layer controls with full focus states, responsive across mobile and desktop, and respectful of `prefers-reduced-motion`.
 
 ---
 
 ## Color System
 
-All colors live in `:root` at the top of [`styles.css`](styles.css), so changing the theme takes one quick edit.
+All colors live in `:root` at the top of [`styles.css`](styles.css), so changing the theme takes one edit.
 
 | Swatch | Name | Used For | Hex |
 | :--- | :--- | :--- | :--- |
-| ![#9E1B32](https://img.shields.io/badge/-%20-9E1B32?style=flat-square) | **Bridal Crimson** | Primary accents, script headings, buttons | `#9E1B32` |
-| ![#6B0F21](https://img.shields.io/badge/-%20-6B0F21?style=flat-square) | **Velvet Wine** | Envelope stage, verse band, footer | `#6B0F21` |
-| ![#FFFDFB](https://img.shields.io/badge/-%20-FFFDFB?style=flat-square) | **Silk Ivory** | Letterpress cards and main stationery | `#FFFDFB` |
-| ![#FAF4F3](https://img.shields.io/badge/-%20-FAF4F3?style=flat-square) | **Pearl Linen** | Soft outer paper background | `#FAF4F3` |
-| ![#C89B4B](https://img.shields.io/badge/-%20-C89B4B?style=flat-square) | **Champagne Gold** | Wax seal, borders, hairline dividers | `#C89B4B` |
-| ![#2A1015](https://img.shields.io/badge/-%20-2A1015?style=flat-square) | **Espresso Burgundy** | Body text with strong contrast | `#2A1015` |
+| ![#EB590D](https://img.shields.io/badge/-%20-EB590D?style=flat-square) | **Vermilion** | Primary accents, script headings, flowers | `#EB590D` |
+| ![#C44006](https://img.shields.io/badge/-%20-C44006?style=flat-square) | **Deep Vermilion** | Primary buttons, hover states, readable links | `#C44006` |
+| ![#FDFBEF](https://img.shields.io/badge/-%20-FDFBEF?style=flat-square) | **Warm Cream** | Main stationery background and light ink | `#FDFBEF` |
+| ![#F6EED4](https://img.shields.io/badge/-%20-F6EED4?style=flat-square) | **Parchment Wash** | Soft section wash behind countdown stamps | `#F6EED4` |
+| ![#21233B](https://img.shields.io/badge/-%20-21233B?style=flat-square) | **Midnight Navy** | Envelope stage, verse band, footer, body ink | `#21233B` |
+| ![#F9B742](https://img.shields.io/badge/-%20-F9B742?style=flat-square) | **Arch Gold** | Wax seal, borders, hairline dividers | `#F9B742` |
+| ![#6F8B3F](https://img.shields.io/badge/-%20-6F8B3F?style=flat-square) | **Olive Leaf** | Botanical stem and accent details | `#6F8B3F` |
 
 ---
 
@@ -48,7 +49,7 @@ Loaded via Google Fonts:
 - **Script:** `Great Vibes` for couple names and section titles
 - **Arabic:** `Amiri` for Bismillah, Quranic verse, and Dua
 - **Serif:** `Cormorant Garamond` for dates, numbers, translations, and family details
-- **UI Sans:** `Jost` for small tracked labels and buttons
+- **UI Sans:** `Jost` for controls and plain sentence-case labels
 
 ---
 
@@ -61,9 +62,9 @@ Loaded via Google Fonts:
 ├── script.js                         # Opening sequence, petals, parallax, countdown, ICS, share
 ├── song.mp3                          # Optional looping background audio
 └── assets/
-    ├── favicon.svg                   # Monogram icon
-    ├── floral-corner-top.webp        # Embroidered corner bow and vine
-    ├── floral-bottom-spray.webp      # Symmetrical rose and lace spray
+    ├── favicon.svg                   # Navy, gold, and vermilion monogram icon
+    ├── floral-corner-top.webp        # Embroidered corner bow and vermilion vine
+    ├── floral-bottom-spray.webp      # Symmetrical vermilion rose and lace spray
     ├── floral-wreath.webp            # Circular wreath for dark and light sections
     └── floral-divider.webp           # Horizontal vine divider
 ```
