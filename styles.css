@@ -57,6 +57,12 @@
   --cavity-top: #E6DECA;
   --cavity-bot: #D9CFAF;
 
+  /* 3D Starfield & Wave Glow */
+  --star-hi: rgba(253, 251, 239, 0.85);
+  --star-mid: rgba(253, 224, 155, 0.65);
+  --star-dim: rgba(253, 251, 239, 0.42);
+  --orbit-gold: rgba(249, 183, 66, 0.55);
+
   /* Typography */
   --font-script: 'Great Vibes', 'Segoe Script', cursive;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -945,27 +951,100 @@ body.is-locked .petal-canvas { z-index: 120; }
   50% { opacity: 1; transform: translateY(3px); }
 }
 
+.hero-horizon {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(1rem, 2.8vw, 2rem);
+}
+
 .hero-spray-bridge {
   position: relative;
-  z-index: 5;
+  z-index: 6;
   display: block;
-  width: min(98%, 920px);
-  margin: clamp(1.2rem, 3vw, 2.2rem) auto 0;
+  width: min(96%, 900px);
+  margin: 0 auto -36px;
   pointer-events: none;
   user-select: none;
 }
 
 /* =====================================================================
-   2. Midnight Navy Poetry Band (Surah Ar-Rum 30:21)
+   Multi-Layer Animated 3D Silk Wave Transitions (GPU translate3d only)
+   ===================================================================== */
+
+.silk-wave {
+  position: relative;
+  width: 100%;
+  height: clamp(64px, 8.5vw, 118px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.silk-wave--hero-to-navy { margin-bottom: -1px; }
+.silk-wave--bottom { position: absolute; left: 0; right: 0; bottom: -1px; }
+.silk-wave--top { position: absolute; left: 0; right: 0; top: -1px; }
+.silk-wave--soft { height: clamp(46px, 6.2vw, 88px); }
+
+.silk-wave__layer {
+  position: absolute;
+  left: -8%;
+  bottom: 0;
+  width: 116%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+}
+
+.silk-wave--top .silk-wave__layer { top: 0; bottom: auto; }
+.silk-wave__layer--back { animation: waveDriftA 13s var(--ease-silk) infinite alternate; }
+.silk-wave__layer--mid { animation: waveDriftB 10.5s var(--ease-silk) infinite alternate; }
+.silk-wave__layer--front { animation: waveDriftC 16s var(--ease-silk) infinite alternate; }
+
+@keyframes waveDriftA {
+  from { transform: translate3d(-2.5%, 0, 0); }
+  to { transform: translate3d(2.5%, -3px, 0); }
+}
+
+@keyframes waveDriftB {
+  from { transform: translate3d(2.2%, 2px, 0); }
+  to { transform: translate3d(-2.2%, -2px, 0); }
+}
+
+@keyframes waveDriftC {
+  from { transform: translate3d(-1.4%, 0, 0); }
+  to { transform: translate3d(1.4%, 2px, 0); }
+}
+
+/* =====================================================================
+   2. Midnight Navy Poetry Band (Surah Ar-Rum 30:21) + 3D Orbital Wreath
    ===================================================================== */
 
 .poetry-band {
   position: relative;
   z-index: 2;
-  padding: clamp(6rem, 12vw, 9.5rem) 0 clamp(6.5rem, 11vw, 9rem);
+  padding: clamp(6.5rem, 12vw, 9.5rem) 0 clamp(8.5rem, 14vw, 12rem);
   color: var(--cream);
   background: radial-gradient(760px 440px at 22% 45%, var(--navy-mid) 0%, var(--navy) 56%, var(--navy-deep) 100%);
   overflow: hidden;
+}
+
+.poetry-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--star-hi) 0 1px, transparent 1.8px),
+    radial-gradient(circle, var(--star-mid) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle, var(--star-dim) 0 0.9px, transparent 1.6px);
+  background-size: 240px 210px, 330px 290px, 175px 190px;
+  background-position: 28px 42px, 140px 92px, 76px 18px;
+  opacity: 0.62;
+  animation: starTwinkle 6.5s var(--ease-silk) infinite alternate;
+}
+
+@keyframes starTwinkle {
+  from { opacity: 0.68; }
+  to { opacity: 0.3; }
 }
 
 .poetry-band__glow {
@@ -982,13 +1061,90 @@ body.is-locked .petal-canvas { z-index: 120; }
   50% { background-position: 100% 100%; }
 }
 
-.poetry-split { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(2.5rem, 6vw, 5rem); }
-.poetry-art { display: grid; place-items: center; }
+.poetry-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  max-width: 1080px;
+  gap: clamp(2.5rem, 6vw, 4.8rem);
+}
 
-.wreath-halo { position: relative; width: clamp(210px, 30vw, 296px); aspect-ratio: 1; display: grid; place-items: center; }
-.wreath-halo__ring { position: absolute; inset: 14%; border-radius: 50%; border: 1px dashed var(--gold-line); animation: slowSpin 52s linear infinite reverse; }
-.wreath-halo__img { width: 100%; height: 100%; object-fit: contain; animation: slowSpin 42s linear infinite; }
-.wreath-halo__num { position: absolute; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--gold-soft); }
+.poetry-art {
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+
+/* True 3D Orbital Wreath Gyroscope */
+.wreath-3d {
+  position: relative;
+  width: clamp(230px, 30vw, 316px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-silk);
+  will-change: transform;
+}
+
+.wreath-3d__aura {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--aura-gold) 0%, transparent 66%);
+  transform: translateZ(-32px);
+  animation: auraBreath 5.2s var(--ease-silk) infinite;
+}
+
+.wreath-3d__orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--orbit-gold);
+  pointer-events: none;
+}
+
+.wreath-3d__orbit--outer {
+  inset: -10%;
+  border-style: solid;
+  border-color: var(--gold-line-soft);
+  transform: rotateX(68deg) rotateZ(0deg);
+  animation: orbitTiltA 22s linear infinite;
+}
+
+.wreath-3d__orbit--inner {
+  inset: 14%;
+  transform: translateZ(6px) rotateX(18deg);
+  animation: slowSpin 44s linear infinite reverse;
+}
+
+@keyframes orbitTiltA {
+  from { transform: rotateX(68deg) rotateY(-14deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateY(-14deg) rotateZ(360deg); }
+}
+
+.wreath-3d__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateZ(24px);
+  filter: drop-shadow(0 20px 30px var(--navy-shadow-lg));
+  animation: wreathSpin3D 42s linear infinite;
+}
+
+.wreath-3d__num {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  color: var(--gold-soft);
+  transform: translateZ(56px);
+  text-shadow: 0 6px 20px var(--navy-shadow-lg);
+}
+
+@keyframes wreathSpin3D {
+  from { transform: translateZ(24px) rotate(0deg); }
+  to { transform: translateZ(24px) rotate(360deg); }
+}
 
 @keyframes slowSpin {
   from { transform: rotate(0deg); }
@@ -996,20 +1152,16 @@ body.is-locked .petal-canvas { z-index: 120; }
 }
 
 .poetry-copy { text-align: right; }
-.poetry-ref { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; color: var(--gold-soft); }
-.poetry-arabic { margin-top: 1.2rem; font-family: var(--font-arabic); font-size: clamp(1.48rem, 3.6vw, 2.25rem); line-height: 2.25; color: var(--cream); }
+.poetry-ref { font-family: var(--font-serif); font-style: italic; font-size: 1.08rem; color: var(--gold-soft); }
+.poetry-arabic { margin-top: 1.2rem; font-family: var(--font-arabic); font-size: clamp(1.52rem, 3.6vw, 2.28rem); line-height: 2.25; color: var(--cream); }
 .poetry-line { display: block; width: 96px; height: 1px; margin: 1.5rem 0 1.4rem auto; background: linear-gradient(90deg, transparent, var(--gold-soft)); }
 .poetry-translation { max-width: 48ch; margin-left: auto; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.08rem, 2.2vw, 1.32rem); line-height: 1.72; color: var(--cream-on-dark); }
-
-.wave-divider { position: absolute; left: 0; right: 0; width: 100%; height: clamp(34px, 5vw, 68px); pointer-events: none; }
-.wave-divider--to-cream { bottom: -1px; }
-.wave-divider--top-white { top: -1px; }
 
 /* =====================================================================
    3. Z-Axis Cascade: Couple Keepsake Cards
    ===================================================================== */
 
-.cascade-band { position: relative; padding: clamp(5.5rem, 11vw, 9rem) 0 clamp(5rem, 10vw, 8rem); background: var(--cream); overflow: hidden; }
+.cascade-band { position: relative; padding: clamp(6rem, 11vw, 9rem) 0 clamp(7.5rem, 13vw, 10.5rem); background: var(--cream); overflow: hidden; }
 
 .cascade-watermark {
   position: absolute;
@@ -1101,7 +1253,7 @@ body.is-locked .petal-canvas { z-index: 120; }
 
 .spread-band { padding: clamp(5.5rem, 11vw, 9rem) 0 clamp(6rem, 11vw, 9.5rem); background: var(--cream-soft); overflow: hidden; }
 .spread-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(3rem, 7vw, 5.5rem); }
-.spread-hoop-col { position: relative; display: flex; flex-direction: column; align-items: center; transform: translate3d(0, var(--py, 0px), 0); }
+.spread-hoop-col { position: relative; display: flex; flex-direction: column; align-items: center; perspective: 1100px; transform: translate3d(0, var(--py, 0px), 0); }
 
 .hoop-backdrop-glow {
   position: absolute;
@@ -1114,11 +1266,11 @@ body.is-locked .petal-canvas { z-index: 120; }
   pointer-events: none;
 }
 
-.hoop { position: relative; width: clamp(268px, 66vw, 392px); aspect-ratio: 1; display: grid; place-items: center; animation: hoopFloat 6.8s var(--ease-silk) infinite; }
+.hoop { position: relative; width: clamp(268px, 66vw, 392px); aspect-ratio: 1; display: grid; place-items: center; transform-style: preserve-3d; animation: hoopFloat3D 7.2s var(--ease-silk) infinite; }
 
-@keyframes hoopFloat {
-  0%, 100% { transform: rotate(-2.8deg) translateY(0); }
-  50% { transform: rotate(1.4deg) translateY(-8px); }
+@keyframes hoopFloat3D {
+  0%, 100% { transform: rotateX(4deg) rotateY(-6deg) rotateZ(-2.6deg) translateY(0); }
+  50% { transform: rotateX(-3deg) rotateY(7deg) rotateZ(1.6deg) translateY(-10px); }
 }
 
 .hoop__clasp { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); width: 36px; height: 32px; z-index: 4; display: flex; flex-direction: column; align-items: center; }
@@ -1150,7 +1302,7 @@ body.is-locked .petal-canvas { z-index: 120; }
 .hoop__stitch-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hoop__stitch-ring { transform-origin: center; animation: slowSpin 48s linear infinite; }
 .hoop__stitch-ring-inner { transform-origin: center; animation: slowSpin 64s linear infinite reverse; }
-.hoop__copy { position: relative; z-index: 2; text-align: center; }
+.hoop__copy { position: relative; z-index: 2; text-align: center; transform: translateZ(18px); }
 
 .hoop__weekday { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--vermilion-deep); }
 .hoop__day { font-family: var(--font-serif); font-weight: 600; font-size: clamp(4.6rem, 15vw, 6.8rem); line-height: 0.86; font-variant-numeric: lining-nums tabular-nums; color: var(--navy); }
@@ -1187,7 +1339,7 @@ body.is-locked .petal-canvas { z-index: 120; }
 
 .stamps-band {
   position: relative;
-  padding: clamp(6.5rem, 12vw, 9.5rem) 0 clamp(5.5rem, 10vw, 8.5rem);
+  padding: clamp(8.5rem, 14vw, 11.5rem) 0 clamp(8rem, 13vw, 10.5rem);
   background: radial-gradient(780px 440px at 50% 45%, var(--cream-soft) 0%, var(--cream-band) 100%);
   overflow: hidden;
   text-align: center;
@@ -1259,16 +1411,10 @@ body.is-locked .petal-canvas { z-index: 120; }
    7. Deep Midnight Navy Couture Footer
    ===================================================================== */
 
-.stitched-seam-navy {
-  height: 1px;
-  background: repeating-linear-gradient(90deg, var(--gold-line) 0 9px, transparent 9px 17px);
-  background-color: var(--navy);
-}
-
 .footer-band {
   position: relative;
   overflow: hidden;
-  padding: clamp(5rem, 10vw, 7.2rem) 0 clamp(3.6rem, 7vw, 4.8rem);
+  padding: clamp(8.5rem, 14vw, 11rem) 0 clamp(3.6rem, 7vw, 4.8rem);
   text-align: center;
   color: var(--cream);
   background: radial-gradient(760px 440px at 50% 12%, var(--navy-mid) 0%, var(--navy) 56%, var(--navy-deep) 100%);
@@ -1283,7 +1429,7 @@ body.is-locked .petal-canvas { z-index: 120; }
   pointer-events: none;
 }
 
-.footer-wreath { width: clamp(134px, 22vw, 186px); aspect-ratio: 1; margin: 0 auto 1.4rem; }
+.footer-wreath { width: clamp(134px, 22vw, 186px); aspect-ratio: 1; margin: 0 auto 1.4rem; perspective: 900px; transform-style: preserve-3d; transition: transform 0.35s var(--ease-silk); }
 .footer-wreath img { width: 100%; height: 100%; object-fit: contain; animation: slowSpin 40s linear infinite; }
 .footer-names { font-family: var(--font-script); font-size: clamp(2.8rem, 8.2vw, 4.6rem); line-height: 1.15; word-spacing: 0.1em; color: var(--cream); }
 .footer-date { margin-top: 0.5rem; font-family: var(--font-serif); font-size: 1.12rem; color: var(--gold-soft); }
@@ -1382,7 +1528,7 @@ body.is-locked .petal-canvas { z-index: 120; }
     border: 0;
   }
   .hero-band { padding-top: 2.2rem; padding-bottom: 0; }
-  .hero-spray-bridge { margin: 1.2rem auto 0; }
+  .hero-spray-bridge { margin: 0 auto -24px; }
   .stamp-scatter { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 340px; gap: 1.25rem; }
   .stamp--a { transform: rotate(-2.5deg) translateY(0); }
   .stamp--b { transform: rotate(2deg) translateY(6px); }

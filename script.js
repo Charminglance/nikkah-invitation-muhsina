@@ -453,6 +453,20 @@
         card.style.transform = '';
       });
     });
+
+    /* Subtle 3D gyroscopic pointer tilt on wreath medallions */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tilt-3d]'), function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform =
+          'perspective(1100px) rotateY(' + (px * 22).toFixed(2) + 'deg) rotateX(' + (-py * 20).toFixed(2) + 'deg)';
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.transform = '';
+      });
+    });
   }
 
   /* ---------- Flipping Postage-Stamp Countdown ---------- */

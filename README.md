@@ -18,7 +18,7 @@
 ## Features
 
 - **5-Act 3D Envelope Opening:** Tap the gold heart wax seal to trigger a petal burst, fold open the linen flap (revealing a navy-and-gold damask liner), draw the inner letter card clear of the pocket, and dissolve into the main page. Includes skip and replay controls.
-- **Editorial Layout:** Combines clean paper cards, a midnight navy Quranic verse band, tilted overlapping couple cards with pointer hover tilt, a wooden embroidery hoop date frame, a tilted postcard map, and scattered postage-stamp countdown tiles with flip ticks.
+- **Editorial Layout & 3D Motion:** Mixes clean paper cards, multi-layer animated gold-edged silk wave transitions between bands, a starry midnight navy Quranic verse section with a 3D orbital wreath, tilted overlapping couple cards with pointer hover tilt, a 3D floating wooden embroidery hoop date frame, a tilted postcard map, and scattered postage-stamp countdown tiles with flip ticks.
 - **Embroidered Floral Artwork:** Transparent WebP corner bows, rose sprays, a rotating circular wreath, and a vine divider tinted to match the vermilion, ivory, gold, and olive palette.
 - **Motion & Background Audio:** Scroll-velocity-reactive canvas petals and gold motes, subtle parallax, a GPU-accelerated scroll progress line, light paper grain, and looping background audio (`song.mp3`) with smooth fade-in/out and an equalizer toggle.
 - **Built-in Utilities:** Live countdown timer, Google Maps embed and directions button, `.ics` calendar download, copy venue link, WhatsApp share, and Web Share API fallback.
