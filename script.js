@@ -1,5 +1,5 @@
 /* =====================================================================
-   Muhsina & Aqheel Ahamed — Couture Nikah Invitation
+   Muhsina & Aqheel Ahamed | Couture Nikah Invitation
    - Full 5-Act 3D Envelope Opening Choreography (~4.5s, zero cuts!)
    - Continuous Scroll-Velocity-Reactive Silk Petals & Gold Dust Canvas
    - GPU-Safe Parallax & Progress Silk Thread (rAF throttled)
@@ -525,7 +525,7 @@
       'LOCATION:' + icsEsc('MKM Convention Centre, Aloor, Kerala'),
       'DESCRIPTION:' + icsEsc(desc),
       'BEGIN:VALARM', 'ACTION:DISPLAY',
-      'DESCRIPTION:' + icsEsc('Nikah of Muhsina & Aqheel Ahamed — today'),
+      'DESCRIPTION:' + icsEsc('Nikah of Muhsina & Aqheel Ahamed today'),
       'TRIGGER:-P1D', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'
     ];
@@ -548,7 +548,7 @@
 
   /* ---------- Copy & Share Actions ---------- */
   var shareUrl = window.location.href.split('#')[0];
-  var shareText = 'You are cordially invited to the Nikah of Muhsina & Aqheel Ahamed — Monday, 28 December 2026 at 11:30 AM, MKM Convention Centre, Aloor.';
+  var shareText = 'You are cordially invited to the Nikah of Muhsina & Aqheel Ahamed on Monday, 28 December 2026 at 11:30 AM, MKM Convention Centre, Aloor.';
 
   function copyText(text, msg) {
     function fallback() {
@@ -571,7 +571,7 @@
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy-venue]'), function (btn) {
     btn.addEventListener('click', function () {
-      copyText('MKM Convention Centre, Aloor, Kerala — https://www.google.com/maps/search/?api=1&query=MKM%20Convention%20Centre%2C%20Aloor', 'Venue address & map link copied.');
+      copyText('MKM Convention Centre, Aloor, Kerala: https://www.google.com/maps/search/?api=1&query=MKM%20Convention%20Centre%2C%20Aloor', 'Venue address & map link copied.');
     });
   });
 
