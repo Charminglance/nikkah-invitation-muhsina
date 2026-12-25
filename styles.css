@@ -137,7 +137,6 @@ button { font: inherit; color: inherit; }
 
 /* Subtle cotton linen weave on paper surfaces */
 .env-pocket,
-.env-flap__outside,
 .letter-card__core,
 .hero-plate__inner,
 .hoop__fabric,
@@ -396,180 +395,389 @@ body.is-locked .petal-canvas,
 .env-theater {
   position: relative;
   z-index: 2;
-  width: min(88vw, 372px);
-  aspect-ratio: 3 / 4.15;
-  max-height: 68dvh;
-  perspective: 1800px;
+  width: min(100%, 446px);
+  aspect-ratio: 1.42 / 1;
+  perspective: 2600px;
 }
 
 .envelope {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
   transform-style: preserve-3d;
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: 0 38px 80px -20px var(--navy-shadow-lg);
   animation: envFloat 5s var(--ease-silk) infinite;
-  transition: transform 0.28s var(--ease-silk), opacity 0.95s var(--ease-luxury);
+  transition: transform 0.28s var(--ease-silk), opacity 0.85s var(--ease-luxury);
 }
 
 @keyframes envFloat {
-  0%, 100% { transform: translateY(0) rotate(-0.4deg); }
-  50% { transform: translateY(-7px) rotate(0.4deg); }
+  0%, 100% { transform: translateY(0) rotate(-0.35deg); }
+  50% { transform: translateY(-7px) rotate(0.35deg); }
 }
 
-.envelope-stage.is-act-1 .envelope { animation: none; transition: transform 1.15s var(--ease-luxury), opacity 0.95s var(--ease-luxury); }
-.envelope-stage.is-act-3 .envelope { transform: translateY(28%) scale(0.94); }
-.envelope-stage.is-act-4 .envelope { transform: translateY(72%) scale(0.86); opacity: 0; pointer-events: none; }
+.envelope-stage.is-act-1 .envelope {
+  animation: none;
+  transition: transform 1s var(--ease-luxury), opacity 0.9s var(--ease-luxury);
+}
+/* Shift envelope gently downward so the open Euro flap & emerging card stay framed inside the viewport */
+.envelope-stage.is-act-2 .envelope { transform: translateY(22%); }
+.envelope-stage.is-act-3 .envelope { transform: translateY(40%) scale(0.96); }
+.envelope-stage.is-act-4 .envelope { transform: translateY(62%) scale(0.9); box-shadow: 0 22px 44px -18px rgba(21, 22, 41, 0.28); }
+.envelope-stage.is-act-5 .envelope { opacity: 0; pointer-events: none; }
 
+/* Layer 1: Inner envelope cavity with navy-and-gold damask liner */
 .env-cavity {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
-  background: linear-gradient(180deg, var(--cavity-top) 0%, var(--cavity-bot) 100%);
+  z-index: 0;
+  transform: translateZ(-3px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  padding-top: 12%;
+  border: 1px solid rgba(249, 183, 66, 0.28);
 }
 
 .env-liner {
-  width: 86%;
-  height: 55%;
-  background:
-    repeating-linear-gradient(45deg, var(--gold-line-soft) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(-45deg, var(--gold-line-soft) 0 1px, transparent 1px 12px),
-    linear-gradient(180deg, var(--vermilion-deep) 0%, var(--navy) 100%);
-  border-radius: 4px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 10%;
+  padding-top: 9%;
 }
-.env-liner__monogram { font-family: var(--font-serif); font-size: 0.92rem; color: var(--gold-soft); }
 
+.env-liner__pattern {
+  position: absolute;
+  inset: 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(249, 183, 66, 0.28);
+  background:
+    repeating-linear-gradient(45deg, rgba(249, 183, 66, 0.14) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(249, 183, 66, 0.14) 0 1px, transparent 1px 14px);
+  pointer-events: none;
+}
+
+.env-liner__monogram {
+  position: relative;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--gold-soft);
+  opacity: 0.85;
+}
+
+/* Layer 2: Embossed Nikah card tucked INSIDE the pocket (physically slides out behind front pocket first!) */
+.js .letter-card {
+  position: absolute;
+  inset: 5% 5.5% 5% 5.5%;
+  z-index: 2;
+  transform: translateZ(2px) translateY(2%) scale(0.95);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.96s var(--ease-luxury), opacity 0.28s var(--ease-silk);
+}
+
+.js .envelope-stage.is-act-2 .letter-card {
+  opacity: 1;
+  transform: translateZ(2px) translateY(0%) scale(0.96);
+}
+
+/* Act 3: Card slides straight UP completely clear of the pocket while still tucked behind front wings */
+.js .envelope-stage.is-act-3 .letter-card {
+  opacity: 1;
+  z-index: 3;
+  transform: translateZ(4px) translateY(-102%) scale(0.99);
+}
+
+/* Act 4: Card gently holds at center-stage while FLIP clones lift off toward their Hero positions */
+.js .envelope-stage.is-act-4 .letter-card {
+  opacity: 1;
+  z-index: 16;
+  transform: translateZ(44px) translateY(-62%) scale(1.06);
+  transition: transform 0.9s var(--ease-luxury), opacity 0.65s var(--ease-silk);
+}
+
+/* Act 5: Empty card shell & dark backdrop fade rapidly so flying words glide over the live cream page */
+.js .envelope-stage.is-act-5 .letter-card {
+  opacity: 0;
+  z-index: 16;
+  transform: translateZ(44px) translateY(-62%) scale(1.04);
+  transition: transform 0.55s var(--ease-luxury), opacity 0.36s var(--ease-silk);
+}
+
+.envelope-stage.is-act-5.is-dissolve {
+  transition: opacity 0.58s var(--ease-silk), visibility 0.58s var(--ease-silk);
+}
+
+@media (min-width: 560px) {
+  .js .envelope-stage.is-act-4 .letter-card { transform: translateZ(44px) translateY(-62%) scale(1.14); }
+  .js .envelope-stage.is-act-5 .letter-card { transform: translateZ(44px) translateY(-62%) scale(1.12); }
+}
+
+/* Source text hides cleanly the instant its sharp FLIP clone launches */
+.envelope-stage.is-morphing [data-flip-src] {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+/* Dedicated fixed layer for shared-element flying words (above dissolving stage, below bursts) */
+.flip-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flip-clone {
+  position: fixed;
+  margin: 0 !important;
+  transform-origin: top left;
+  will-change: transform;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.flip-clone--wrap {
+  white-space: normal;
+}
+
+/* Snap hero reveal transforms immediately while measuring & flying so destination rects are 100% exact */
+body.is-morph-measure #home [data-reveal] {
+  transition: none !important;
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* Keep ONLY the shared target words hidden (instant hard swap on landing — zero double-text flash!) */
+body.is-dst-hidden [data-flip-dst] {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+/* Atomic instant reveal when clones are removed in the same frame */
+body.is-dst-swap [data-flip-dst] {
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+body.is-hero-morphing .hero-plate__hosts,
+body.is-hero-morphing .hero-plate__addr,
+body.is-hero-morphing .hero-plate__invite,
+body.is-hero-morphing .plate-star,
+body.is-hero-morphing .plate-hijri,
+body.is-hero-morphing .plate-date__side,
+body.is-hero-morphing .hero-type .section-caption,
+body.is-hero-morphing .hero-names__rule,
+body.is-hero-morphing .groom-last,
+body.is-hero-morphing .hero-summary,
+body.is-hero-morphing .hero-ctas,
+body.is-hero-morphing .scroll-indicator,
+body.is-hero-morphing .hero-horizon {
+  opacity: 0 !important;
+  transform: translateY(12px) !important;
+}
+
+.hero-plate__hosts,
+.hero-plate__addr,
+.hero-plate__invite,
+.plate-star,
+.plate-hijri,
+.plate-date__side,
+.hero-type .section-caption,
+.hero-names__rule,
+.groom-last,
+.hero-summary,
+.hero-ctas,
+.scroll-indicator,
+.hero-horizon {
+  transition: opacity 0.65s var(--ease-silk), transform 0.65s var(--ease-luxury);
+}
+
+.letter-card__shell {
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  border-radius: 12px;
+  background: var(--cream-soft);
+  box-shadow: 0 24px 56px -16px var(--navy-shadow-lg), 0 0 0 1px var(--gold-line-soft);
+}
+
+.letter-card__core {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background-color: var(--cream-soft);
+  border: 1px solid var(--vermilion-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(0.9rem, 2.6vw, 1.4rem) clamp(0.85rem, 2.4vw, 1.4rem);
+  gap: 5px;
+}
+
+.letter-card__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.letter-card__wreath { width: clamp(50px, 12vw, 66px); height: clamp(50px, 12vw, 66px); object-fit: contain; }
+.letter-card__arabic { font-family: var(--font-arabic); font-weight: 700; font-size: clamp(1.06rem, 3.6vw, 1.38rem); line-height: 1.5; color: var(--vermilion-deep); }
+.letter-card__en { font-family: var(--font-serif); font-style: italic; font-size: clamp(0.82rem, 2.4vw, 0.94rem); line-height: 1.35; color: var(--navy-soft); }
+.letter-card__rule { width: 48px; height: 1px; margin: 3px auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.letter-card__names { font-family: var(--font-script); font-size: clamp(1.72rem, 6vw, 2.38rem); line-height: 1.15; display: inline-flex; align-items: baseline; justify-content: center; }
+.env-amp { display: inline-block; padding: 0 0.22em; }
+.letter-card__date { font-family: var(--font-serif); font-size: clamp(0.82rem, 2.3vw, 0.95rem); color: var(--navy); }
+
+/* Layer 3: Real 4-fold front pocket (wings + bottom flap in exact SVG geometry) */
 .env-pocket {
   position: absolute;
   inset: 0;
   z-index: 4;
-  border-radius: 8px;
-  background-color: var(--cream);
+  transform: translateZ(6px);
+  border-radius: 10px;
+  background-color: transparent;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: 13%;
-  border: 1px solid var(--white-highlight);
+  padding-bottom: 4.5%;
+  pointer-events: none;
 }
 
-.env-pocket__crease {
+.env-pocket__folds {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(to bottom right, transparent 49%, var(--crease-shadow) 49.9%, var(--white-highlight) 50.8%, transparent 52.4%),
-    linear-gradient(to bottom left, transparent 49%, var(--crease-shadow) 49.9%, var(--white-highlight) 50.8%, transparent 52.4%);
-  background-size: 50% 62%;
-  background-repeat: no-repeat;
-  background-position: left bottom, right bottom;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.env-pocket__border { position: absolute; inset: 12px; border: 1px solid var(--gold-line); border-radius: 4px; pointer-events: none; }
+.env-corner { position: absolute; width: 22%; max-width: 96px; pointer-events: none; user-select: none; z-index: 2; }
+.env-corner--bl { left: 10px; bottom: 8px; transform: scaleY(-1); }
+.env-corner--br { right: 10px; bottom: 8px; transform: scale(-1, -1); }
+.env-corner--tl { left: 12px; top: 8px; width: 20%; max-width: 86px; }
+.env-corner--tr { right: 12px; top: 8px; width: 20%; max-width: 86px; transform: scaleX(-1); }
 
-.env-corner { position: absolute; width: 32%; max-width: 118px; pointer-events: none; user-select: none; }
-.env-corner--bl { left: 8px; bottom: 8px; transform: scaleY(-1); }
-.env-corner--br { right: 8px; bottom: 8px; transform: scale(-1, -1); }
-.env-corner--tl { left: 8px; top: 8px; }
-.env-corner--tr { right: 8px; top: 8px; transform: scaleX(-1); }
-
-.env-pocket__copy { position: relative; z-index: 2; text-align: center; padding: 0 1.2rem; transform: translateZ(16px); }
+.env-pocket__copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 0 1rem;
+}
 
 /* Letterpress debossed monogram */
 .env-monogram {
   display: inline-flex;
   align-items: center;
-  gap: 0.95rem;
+  gap: 0.7rem;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.6rem, 10vw, 3.5rem);
+  font-size: clamp(1.5rem, 5vw, 2.05rem);
   line-height: 1;
   color: var(--vermilion-deep);
   text-shadow: 0 -1px 0 var(--letterpress-dark), 0 1px 0 var(--white-highlight);
 }
-.env-monogram i { width: 1px; height: 0.88em; background: linear-gradient(180deg, transparent, var(--gold-deep), transparent); }
-.env-rule { display: block; width: 54px; height: 1px; margin: 0.8rem auto 0.6rem; background: linear-gradient(90deg, transparent, var(--vermilion), transparent); opacity: 0.7; }
-.env-date { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 600; color: var(--navy); }
-.env-place { margin-top: 0.15rem; font-family: var(--font-serif); font-style: italic; font-size: 0.96rem; color: var(--navy-soft); }
+.env-monogram i { width: 1px; height: 0.86em; background: linear-gradient(180deg, transparent, var(--gold-deep), transparent); }
+.env-meta {
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.76rem, 2.2vw, 0.88rem);
+  color: var(--navy-soft);
+}
 
+/* Layer 4: Smooth curved Euro-point wedding flap */
 .env-flap {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 54%;
+  height: 66.5%;
   z-index: 6;
   transform-origin: top center;
   transform-style: preserve-3d;
-  transition: transform 0.98s var(--ease-flap), z-index 0s linear 0.48s;
+  transform: translateZ(8px) rotateX(0deg);
+  transition: transform 0.96s var(--ease-flap), z-index 0s linear 0.46s;
+  pointer-events: none;
 }
-.envelope-stage.is-act-2 .env-flap { transform: rotateX(176deg); z-index: 1; }
+
+/* Opens flat behind the emerging card (rotateX(180deg) + translateZ(-2px) guarantees sin=0 & strict depth order) */
+.envelope-stage.is-act-2 .env-flap {
+  z-index: 1;
+  transform: translateZ(-2px) rotateX(180deg);
+}
+
+.env-flap__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 
 .env-flap__outside {
   position: absolute;
   inset: 0;
-  background-color: var(--cream-soft);
-  clip-path: polygon(0 0, 100% 0, 100% 42%, 50% 100%, 0 42%);
-  border-radius: 8px 8px 0 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  filter: drop-shadow(0 14px 18px var(--navy-shadow-md));
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 22%;
+  padding-top: 14.5%;
 }
 
-.env-flap__trim {
-  position: absolute;
-  inset: 12px 12px auto 12px;
-  height: 44%;
-  border-top: 1px solid var(--gold-line);
-  border-left: 1px solid var(--gold-line);
-  border-right: 1px solid var(--gold-line);
+.env-flap__label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 3vw, 1.16rem);
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.02em;
 }
-.env-flap__label { position: relative; z-index: 2; font-family: var(--font-serif); font-style: italic; font-size: 1.08rem; font-weight: 600; color: var(--navy); }
 
+/* FIXED: rotateX(180deg) + vertically inverted SVG keeps flat base attached to top hinge & point pointing UP */
 .env-flap__inside {
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0, 100% 0, 100% 42%, 50% 100%, 0 42%);
-  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 24%;
+  padding-bottom: 16%;
 }
-.env-flap__liner-pattern {
-  position: absolute;
-  inset: 8px;
-  background:
-    repeating-linear-gradient(45deg, var(--gold-line-soft) 0 1px, transparent 1px 11px),
-    repeating-linear-gradient(-45deg, var(--gold-line-soft) 0 1px, transparent 1px 11px);
-  pointer-events: none;
-}
-.env-flap__crest { position: relative; font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; color: var(--gold-soft); }
 
-/* Burnished Vermilion Lacquer Wax Seal (strong focal pop against cream!) */
+.env-flap__crest {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.98rem, 2.8vw, 1.15rem);
+  color: var(--gold-soft);
+  text-shadow: 0 2px 10px rgba(21, 22, 41, 0.55);
+}
+
+/* Layer 5: Burnished Vermilion Lacquer Wax Seal positioned right over the Euro-flap tip */
 .wax-seal {
   position: absolute;
   left: 50%;
-  top: 53.5%;
+  top: 56%;
   z-index: 9;
-  width: clamp(82px, 22vw, 96px);
+  width: clamp(62px, 16vw, 78px);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%) translateZ(26px);
+  transform: translate(-50%, -50%) translateZ(20px);
   padding: 0;
   border: 0;
   background: none;
@@ -578,15 +786,15 @@ body.is-locked .petal-canvas,
   transition: transform 0.36s var(--ease-luxury), opacity 0.42s var(--ease-silk);
   -webkit-tap-highlight-color: transparent;
 }
-.wax-seal:hover { transform: translate(-50%, -50%) translateZ(26px) scale(1.08); }
-.wax-seal:active { transform: translate(-50%, -50%) translateZ(26px) scale(0.92); }
+.wax-seal:hover { transform: translate(-50%, -50%) translateZ(20px) scale(1.08); }
+.wax-seal:active { transform: translate(-50%, -50%) translateZ(20px) scale(0.92); }
 .wax-seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
 
 .envelope-stage.is-act-1 .wax-seal {
-  transform: translate(-50%, -58%) scale(1.4) rotate(12deg);
+  transform: translate(-50%, -62%) translateZ(28px) scale(1.28) rotate(10deg);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.52s var(--ease-luxury), opacity 0.38s var(--ease-silk) 0.14s;
+  transition: transform 0.48s var(--ease-luxury), opacity 0.36s var(--ease-silk) 0.1s;
 }
 
 .wax-seal__pulse { position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid var(--gold); animation: sealPulse 2.3s var(--ease-silk) infinite; }
@@ -661,41 +869,6 @@ body.is-locked .petal-canvas,
   0%, 30% { transform: translate3d(-120%, 0, 0) rotate(26deg); }
   70%, 100% { transform: translate3d(260%, 0, 0) rotate(26deg); }
 }
-
-.js .letter-card {
-  position: absolute;
-  inset: 5% 6% 7% 6%;
-  z-index: 3;
-  opacity: 0;
-  transform: translateY(12%) scale(0.92);
-  pointer-events: none;
-  transition: transform 1.15s var(--ease-luxury), opacity 0.55s var(--ease-silk);
-}
-.js .envelope-stage.is-act-3 .letter-card { opacity: 1; transform: translateY(-28%) scale(0.98); z-index: 12; }
-.js .envelope-stage.is-act-4 .letter-card { opacity: 1; transform: translateY(0%) scale(1.09); z-index: 12; }
-.js .envelope-stage.is-act-5 .letter-card { opacity: 0; transform: translateY(0%) scale(1.24); transition: transform 0.95s var(--ease-luxury), opacity 0.8s var(--ease-silk); }
-
-.letter-card__shell { width: 100%; height: 100%; padding: 8px; border-radius: 16px; background: var(--cream-soft); box-shadow: 0 32px 72px -18px var(--navy-shadow-lg); }
-.letter-card__core {
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
-  background-color: var(--cream-soft);
-  border: 1px solid var(--vermilion-line);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1.5rem 1rem;
-  gap: 8px;
-}
-.letter-card__wreath { width: 82px; height: 82px; object-fit: contain; margin-bottom: 4px; }
-.letter-card__arabic { font-family: var(--font-arabic); font-weight: 700; font-size: clamp(1.15rem, 4.2vw, 1.48rem); color: var(--vermilion-deep); }
-.letter-card__en { font-family: var(--font-serif); font-style: italic; font-size: 0.94rem; line-height: 1.42; color: var(--navy-soft); }
-.letter-card__rule { width: 48px; height: 1px; margin: 4px auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.letter-card__names { font-family: var(--font-script); font-size: clamp(1.95rem, 7vw, 2.55rem); line-height: 1.15; }
-.letter-card__date { font-family: var(--font-serif); font-size: 0.96rem; color: var(--navy); }
 
 .env-controls {
   position: absolute;
@@ -882,6 +1055,8 @@ body.is-locked .petal-canvas,
 .hero-names__rule:first-child { flex: 0.28; background: linear-gradient(90deg, transparent, var(--gold)); }
 .hero-names__amp-line em { font-family: var(--font-script); font-style: normal; font-size: clamp(2.1rem, 4.5vw, 2.9rem); color: var(--gold-deep); line-height: 1; }
 .hero-names__groom { display: inline-block; font-family: var(--font-script); font-size: clamp(3.2rem, 8vw, 5.3rem); line-height: 1.08; word-spacing: 0.1em; padding-left: 0.08em; padding-right: 0.14em; overflow-wrap: break-word; }
+.hero-names__groom > .foil-text { display: inline-block; padding-right: 0.06em; }
+.groom-last { margin-left: 0.04em; }
 .hero-summary { max-width: 38ch; margin-top: 16px; font-family: var(--font-serif); font-size: clamp(1.18rem, 2.2vw, 1.38rem); line-height: 1.58; color: var(--navy-soft); }
 .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
 
@@ -1294,7 +1469,8 @@ body.is-locked .petal-canvas,
 .dua-floral--l { left: 4px; top: 16px; transform: translate3d(0, var(--py, 0px), 0); }
 .dua-floral--r { right: 4px; bottom: 16px; transform: translate3d(0, var(--py, 0px), 0) scale(-1, -1); }
 
-.dua-inner { max-width: 660px; margin-inline: auto; }
+.dua-inner { max-width: 780px; margin-inline: auto; }
+.editorial-script--dua { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.28; }
 .dua-arabic { margin-top: 20px; font-family: var(--font-arabic); font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 2.2; text-wrap: balance; color: var(--vermilion-deep); }
 .dua-translit { margin-top: 16px; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.04rem, 2vw, 1.22rem); color: var(--navy); }
 .dua-meaning { max-width: 46ch; margin: 12px auto 0; font-family: var(--font-serif); font-size: clamp(1.04rem, 2vw, 1.2rem); line-height: 1.7; color: var(--navy-soft); }

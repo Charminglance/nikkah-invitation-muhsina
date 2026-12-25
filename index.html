@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.envelope-stage{display:none!important}body.is-locked{overflow:auto!important}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -46,17 +46,64 @@
 
     <div class="env-theater">
       <div class="envelope" id="envelope" data-env-tilt>
-        <!-- Envelope inner back cavity -->
+        <!-- Layer 1: Inner back wall with navy-gold damask liner -->
         <div class="env-cavity" aria-hidden="true">
           <div class="env-liner">
+            <div class="env-liner__pattern"></div>
             <span class="env-liner__monogram">M &amp; A</span>
           </div>
         </div>
 
-        <!-- Front lower pocket -->
+        <!-- Layer 2: Embossed Nikah card tucked INSIDE the pocket (slides out smoothly before coming forward) -->
+        <div class="letter-card" id="letterCard" aria-hidden="true">
+          <div class="letter-card__shell">
+            <div class="letter-card__core">
+              <div class="letter-card__top">
+                <img class="letter-card__wreath" src="assets/floral-wreath.webp" alt="">
+                <p class="letter-card__arabic" lang="ar" dir="rtl" data-flip-src="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+              </div>
+              <p class="letter-card__en" data-flip-src="en">In the name of Allah, the Most<br>Gracious, the Most Merciful.</p>
+              <span class="letter-card__rule"></span>
+              <p class="letter-card__names foil-text"><span class="lc-bride" data-flip-src="bride">Muhsina</span><span class="env-amp lc-amp" data-flip-src="amp">&amp;</span><span class="lc-groom" data-flip-src="groom">Aqheel</span></p>
+              <p class="letter-card__date"><span data-flip-src="day">28</span> December 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 3: True 4-fold front envelope pocket (left wing, right wing, bottom fold) -->
         <div class="env-pocket">
-          <div class="env-pocket__crease" aria-hidden="true"></div>
-          <div class="env-pocket__border" aria-hidden="true"></div>
+          <svg class="env-pocket__folds" viewBox="0 0 440 310" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wingLeft" x1="0" y1="0" x2="1" y2="0.4">
+                <stop offset="0%" stop-color="#FAF6E8"/>
+                <stop offset="100%" stop-color="#F1E9D2"/>
+              </linearGradient>
+              <linearGradient id="wingRight" x1="1" y1="0" x2="0" y2="0.4">
+                <stop offset="0%" stop-color="#FAF6E8"/>
+                <stop offset="100%" stop-color="#EFE6CD"/>
+              </linearGradient>
+              <linearGradient id="bottomFold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFDF5"/>
+                <stop offset="100%" stop-color="#F6EED9"/>
+              </linearGradient>
+              <filter id="foldShadow" x="-10%" y="-15%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="-2" stdDeviation="3.5" flood-color="#21233B" flood-opacity="0.11"/>
+              </filter>
+            </defs>
+            <!-- Left side fold wing -->
+            <polygon points="0,0 220,164 0,310" fill="url(#wingLeft)"/>
+            <!-- Right side fold wing -->
+            <polygon points="440,0 220,164 440,310" fill="url(#wingRight)"/>
+            <!-- Subtle crease hairlines on side wings -->
+            <line x1="0" y1="0" x2="220" y2="164" stroke="#E2D6B8" stroke-width="1"/>
+            <line x1="440" y1="0" x2="220" y2="164" stroke="#E2D6B8" stroke-width="1"/>
+            <!-- Front bottom flap overlapping cleanly over wings -->
+            <path d="M 0,310 L 182,162 Q 220,136 258,162 L 440,310 Z" fill="url(#bottomFold)" filter="url(#foldShadow)"/>
+            <path d="M 0,310 L 182,162 Q 220,136 258,162 L 440,310" fill="none" stroke="rgba(249,183,66,0.48)" stroke-width="1.2"/>
+            <!-- Delicate inner gold frame along bottom & sides -->
+            <path d="M 14,14 L 14,296 L 426,296 L 426,14" fill="none" stroke="rgba(249,183,66,0.28)" stroke-width="1"/>
+          </svg>
+
           <img class="env-corner env-corner--bl" src="assets/floral-corner-top.webp" alt="" aria-hidden="true">
           <img class="env-corner env-corner--br" src="assets/floral-corner-top.webp" alt="" aria-hidden="true">
 
@@ -64,33 +111,64 @@
             <div class="env-monogram" aria-hidden="true">
               <span>M</span><i></i><span>A</span>
             </div>
-            <span class="env-rule" aria-hidden="true"></span>
-            <p class="env-date">28 December 2026</p>
-            <p class="env-place">Aloor, Kerala</p>
+            <p class="env-meta">28 December 2026 &nbsp;·&nbsp; Aloor, Kerala</p>
           </div>
         </div>
 
-        <!-- Top folding triangular flap with navy-gold silk liner -->
+        <!-- Layer 4: Smooth curved Euro-point wedding flap with exact gold trim & right-side-up damask liner -->
         <div class="env-flap" id="envFlap">
           <div class="env-flap__outside">
-            <div class="env-flap__trim" aria-hidden="true"></div>
+            <svg class="env-flap__svg" viewBox="0 0 440 206" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="flapPaper" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF6"/>
+                  <stop offset="72%" stop-color="#FAF4E3"/>
+                  <stop offset="100%" stop-color="#F2E8CF"/>
+                </linearGradient>
+                <filter id="flapShadow" x="-8%" y="-6%" width="116%" height="128%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#21233B" flood-opacity="0.16"/>
+                </filter>
+              </defs>
+              <path d="M 0,0 L 440,0 L 440,26 C 440,68 332,126 238,184 C 227,191 213,191 202,184 C 108,126 0,68 0,26 Z" fill="url(#flapPaper)" filter="url(#flapShadow)"/>
+              <path d="M 10,10 L 430,10 L 430,26 C 430,62 326,118 234,174 C 225,180 215,180 206,174 C 114,118 10,62 10,26 Z" fill="none" stroke="rgba(249,183,66,0.58)" stroke-width="1.25"/>
+              <path d="M 20,18 L 420,18 L 420,26 C 420,56 320,110 232,164 C 224,169 216,169 208,164 C 120,110 20,56 20,26 Z" fill="none" stroke="rgba(249,183,66,0.22)" stroke-width="0.9"/>
+            </svg>
+            <!-- Top curved Euro flap outside florals stay inside the flap -->
             <img class="env-corner env-corner--tl" src="assets/floral-corner-top.webp" alt="" aria-hidden="true">
             <img class="env-corner env-corner--tr" src="assets/floral-corner-top.webp" alt="" aria-hidden="true">
             <p class="env-flap__label">Nikah Invitation</p>
           </div>
+
           <div class="env-flap__inside" aria-hidden="true">
-            <div class="env-flap__liner-pattern"></div>
+            <svg class="env-flap__svg" viewBox="0 0 440 206" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="flapLiner" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#222546"/>
+                  <stop offset="100%" stop-color="#2F335A"/>
+                </linearGradient>
+                <pattern id="damaskTile" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <path d="M 0,11 L 22,11 M 11,0 L 11,22" stroke="rgba(249,183,66,0.28)" stroke-width="0.85"/>
+                  <circle cx="11" cy="11" r="1.4" fill="rgba(253,224,155,0.34)"/>
+                </pattern>
+              </defs>
+              <!-- Flip SVG vertically inside rotateX(180deg) face so flat base stays flush on top hinge and point aims UP when open -->
+              <g transform="translate(0, 206) scale(1, -1)">
+                <path d="M 0,0 L 440,0 L 440,26 C 440,68 332,126 238,184 C 227,191 213,191 202,184 C 108,126 0,68 0,26 Z" fill="#FAF4E3" stroke="rgba(249,183,66,0.62)" stroke-width="1.2"/>
+                <path d="M 10,8 L 430,8 L 430,26 C 430,63 326,119 234,175 C 225,181 215,181 206,175 C 114,119 10,63 10,26 Z" fill="url(#flapLiner)"/>
+                <path d="M 10,8 L 430,8 L 430,26 C 430,63 326,119 234,175 C 225,181 215,181 206,175 C 114,119 10,63 10,26 Z" fill="url(#damaskTile)" stroke="rgba(249,183,66,0.62)" stroke-width="1.2"/>
+              </g>
+            </svg>
             <span class="env-flap__crest">M &amp; A</span>
           </div>
         </div>
 
-        <!-- Burnished Vermilion Lacquer Wax Seal with Gold Heart -->
+        <!-- Layer 5: Burnished Vermilion Lacquer Wax Seal with Gold Heart -->
         <button class="wax-seal" id="openInvite" type="button" aria-label="Tap wax seal to break and open the invitation">
           <span class="wax-seal__pulse" aria-hidden="true"></span>
           <span class="wax-seal__flash" aria-hidden="true"></span>
           <span class="wax-seal__rim" aria-hidden="true">
             <span class="wax-seal__core">
-              <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
                 <path d="M32 52.5c-.7 0-1.4-.25-1.95-.74C24.2 46.5 11 35.6 11 23.4 11 16.5 16.4 11 23.1 11c3.8 0 7.1 1.75 8.9 4.55C33.8 12.75 37.1 11 40.9 11 47.6 11 53 16.5 53 23.4c0 12.2-13.2 23.1-19.05 28.36-.55.49-1.25.74-1.95.74Z" fill="#FDE09B"/>
                 <path d="M32 18.8c-1.8-2.6-4.5-4.3-7.9-4.3-5.1 0-9.1 4.2-9.1 9.5" fill="none" stroke="#FFF8DE" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
               </svg>
@@ -98,20 +176,6 @@
           </span>
           <span class="wax-seal__shine" aria-hidden="true"></span>
         </button>
-      </div>
-
-      <!-- Emerging silk letter card -->
-      <div class="letter-card" id="letterCard" aria-hidden="true">
-        <div class="letter-card__shell">
-          <div class="letter-card__core">
-            <img class="letter-card__wreath" src="assets/floral-wreath.webp" alt="">
-            <p class="letter-card__arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-            <p class="letter-card__en">In the name of Allah,<br>the Most Gracious, the Most Merciful</p>
-            <span class="letter-card__rule"></span>
-            <p class="letter-card__names foil-text">Muhsina &amp; Aqheel</p>
-            <p class="letter-card__date">28 December 2026</p>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -149,8 +213,8 @@
                 </svg>
               </div>
 
-              <p class="hero-plate__arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-              <p class="hero-plate__en">In the name of Allah, the Most<br>Gracious, the Most Merciful.</p>
+              <p class="hero-plate__arabic" lang="ar" dir="rtl" data-flip-dst="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+              <p class="hero-plate__en" data-flip-dst="en">In the name of Allah, the Most<br>Gracious, the Most Merciful.</p>
 
               <span class="mini-rule" aria-hidden="true"></span>
 
@@ -159,9 +223,9 @@
               <p class="hero-plate__invite">Cordially invite you to celebrate the Nikah of our beloved daughter</p>
 
               <div class="plate-date">
-                <span>Monday</span>
-                <strong>28</strong>
-                <span>Dec 2026</span>
+                <span class="plate-date__side">Monday</span>
+                <strong data-flip-dst="day">28</strong>
+                <span class="plate-date__side">Dec 2026</span>
               </div>
               <p class="plate-hijri">19 Rajab 1448 AH, 11:30 AM</p>
             </div>
@@ -173,13 +237,13 @@
           <p class="section-caption" data-reveal="rise">Nikah invitation</p>
 
           <h1 class="hero-names" aria-label="Muhsina and Aqheel Ahamed" data-reveal="bloom">
-            <span class="hero-names__bride foil-text" aria-hidden="true">Muhsina</span>
+            <span class="hero-names__bride foil-text" aria-hidden="true" data-flip-dst="bride">Muhsina</span>
             <span class="hero-names__amp-line" aria-hidden="true">
               <span class="hero-names__rule"></span>
-              <em>&amp;</em>
+              <em data-flip-dst="amp">&amp;</em>
               <span class="hero-names__rule"></span>
             </span>
-            <span class="hero-names__groom foil-text" aria-hidden="true">Aqheel Ahamed</span>
+            <span class="hero-names__groom" aria-hidden="true"><span class="foil-text" data-flip-dst="groom">Aqheel</span> <span class="foil-text groom-last">Ahamed</span></span>
           </h1>
 
           <p class="hero-summary" data-reveal="rise">
@@ -458,12 +522,9 @@
 
         <div class="editorial-container dua-inner">
           <p class="section-caption" data-reveal="rise">A prayer for the couple</p>
-          <h2 class="editorial-script" id="dua-title" data-reveal="bloom">Barakallahu Lakuma</h2>
+          <h2 class="editorial-script editorial-script--dua" id="dua-title" data-reveal="bloom">Barakallahu Lakuma wa Baraka ‘Alaikuma<br>wa Jama‘a Bainakuma fi Khair</h2>
           <p class="dua-arabic" lang="ar" dir="rtl" data-reveal="bloom">
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-          </p>
-          <p class="dua-translit" data-reveal="rise">
-            Barakallahu lakuma wa baraka ‘alaikuma wa jama‘a bainakuma fi khair
           </p>
           <p class="dua-meaning" data-reveal="rise">
             “May Allah bless you, and shower His blessings upon you, and join you together in goodness.”
@@ -513,7 +574,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
-  <script src="script.js"></script>
+  <audio id="bgMusic" src="song.mp3?v=2" loop preload="auto"></audio>
+  <script src="script.js?v=9"></script></script>
 </body>
 </html>

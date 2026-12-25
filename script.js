@@ -329,13 +329,24 @@
     window.setTimeout(revealVisibleNow, 100);
   }
 
+  var flipStage = null;
+
+  function clearFlipStage() {
+    if (flipStage && flipStage.parentNode) flipStage.parentNode.removeChild(flipStage);
+    flipStage = null;
+    body.classList.remove('is-hero-morphing', 'is-morph-measure', 'is-dst-hidden', 'is-dst-swap');
+    if (envStage) envStage.classList.remove('is-morphing');
+  }
+
   function resetEnvClasses() {
+    clearFlipStage();
     if (!envStage) return;
-    envStage.classList.remove('is-act-1', 'is-act-2', 'is-act-3', 'is-act-4', 'is-act-5', 'is-dissolve');
+    envStage.classList.remove('is-act-1', 'is-act-2', 'is-act-3', 'is-act-4', 'is-act-5', 'is-dissolve', 'is-morphing');
   }
 
   function finishInstant(withMusic) {
     clearTimers();
+    clearFlipStage();
     isAnimatingOpen = false;
     if (envStage) {
       envStage.classList.add('is-dissolve');
@@ -345,10 +356,148 @@
     if (withMusic) playMusic();
   }
 
+  /* Shared-element FLIP morph:
+     - Uses 1:1 matching words/lines on card & Hero (arabic, en, bride, amp, groom first name, day '28')
+     - Snaps Hero reveal transforms off during measurement so destination rects are 100% pixel-exact
+     - Executes an atomic same-frame swap on arrival so double-text overlap is impossible */
+  function launchHeroMorph() {
+    if (!envStage) return;
+    var keys = ['arabic', 'en', 'bride', 'amp', 'groom', 'day'];
+    var pairs = [];
+
+    // 1. Measure source rects on the centered letter card BEFORE unlocking/changing layout
+    var srcRects = {};
+    keys.forEach(function (key) {
+      var src = envStage.querySelector('[data-flip-src="' + key + '"]');
+      if (!src) return;
+      var sr = src.getBoundingClientRect();
+      if (sr.width && sr.height) srcRects[key] = { el: src, rect: sr };
+    });
+
+    // 2. Unlock page & reserve scrollbar width FIRST so destination Hero rects NEVER shift horizontally on swap!
+    window.scrollTo(0, 0);
+    body.classList.add('is-morph-measure', 'is-hero-morphing', 'is-dst-hidden');
+    Array.prototype.forEach.call(document.querySelectorAll('#home [data-reveal]'), function (el) {
+      el.classList.add('is-in');
+    });
+    unlockPage();
+
+    // Measure destination rects synchronously in exact post-unlock resting state
+    void document.body.offsetHeight;
+
+    keys.forEach(function (key) {
+      var s = srcRects[key];
+      var dst = document.querySelector('#home [data-flip-dst="' + key + '"]');
+      if (!s || !dst) return;
+      var dRect = dst.getBoundingClientRect();
+      if (!dRect.width || !dRect.height) return;
+      pairs.push({ key: key, src: s.el, dst: dst, sRect: s.rect, dRect: dRect });
+    });
+
+    if (!pairs.length) {
+      envStage.classList.add('is-act-5', 'is-dissolve');
+      clearFlipStage();
+      return;
+    }
+
+    flipStage = document.createElement('div');
+    flipStage.className = 'flip-stage';
+    flipStage.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(flipStage);
+
+    var clones = pairs.map(function (p) {
+      var clone = p.dst.cloneNode(true);
+      clone.removeAttribute('data-flip-dst');
+      clone.classList.add('flip-clone');
+      if (p.key === 'en' || p.key === 'arabic') clone.classList.add('flip-clone--wrap');
+
+      var cs = window.getComputedStyle(p.dst);
+      // Match destination box & font 1:1 (including exact foil gradient phase via solid vermilion fallback avoided!)
+      clone.style.left = p.dRect.left + 'px';
+      clone.style.top = p.dRect.top + 'px';
+      clone.style.width = p.dRect.width + 'px';
+      clone.style.height = p.dRect.height + 'px';
+      clone.style.fontFamily = cs.fontFamily;
+      clone.style.fontSize = cs.fontSize;
+      clone.style.fontStyle = cs.fontStyle;
+      clone.style.fontWeight = cs.fontWeight;
+      clone.style.lineHeight = cs.lineHeight;
+      clone.style.letterSpacing = cs.letterSpacing;
+      clone.style.wordSpacing = cs.wordSpacing;
+      clone.style.textAlign = cs.textAlign;
+      clone.style.color = cs.color;
+      clone.style.direction = cs.direction;
+      clone.style.textShadow = cs.textShadow;
+      clone.style.boxSizing = cs.boxSizing;
+      clone.style.padding = cs.padding;
+      clone.style.opacity = '1';
+
+      if (clone.classList.contains('foil-text')) {
+        clone.style.animation = 'none';
+        clone.style.backgroundPosition = cs.backgroundPosition;
+      }
+
+      // Compute exact uniform scale so glyphs match source size without distortion or blur at landing scale(1)
+      var scale = p.sRect.height / p.dRect.height;
+      var sCenterX = p.sRect.left + p.sRect.width * 0.5;
+      var sCenterY = p.sRect.top + p.sRect.height * 0.5;
+      var dx = sCenterX - (p.dRect.left + (p.dRect.width * scale) * 0.5);
+      var dy = sCenterY - (p.dRect.top + (p.dRect.height * scale) * 0.5);
+
+      clone.style.transition = 'none';
+      clone.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
+      flipStage.appendChild(clone);
+      return clone;
+    });
+
+    // Freeze foil animation on dst too during flight so swap frame has identical gradient position
+    var dstFoils = Array.prototype.slice.call(document.querySelectorAll('#home [data-flip-dst].foil-text'));
+    dstFoils.forEach(function (el) { el.style.animationPlayState = 'paused'; });
+
+    // Hide static letter-card words the instant clones take over, and dissolve envelope/backdrop right away
+    envStage.classList.add('is-morphing', 'is-act-5', 'is-dissolve');
+
+    var FLIGHT_MS = 920;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        // Release each word cleanly into its exact Hero slot (no opacity fade on clones!)
+        clones.forEach(function (clone) {
+          clone.style.transition = 'transform ' + FLIGHT_MS + 'ms cubic-bezier(0.22, 1, 0.36, 1)';
+          clone.style.transform = 'translate3d(0,0,0) scale(1)';
+        });
+
+        // Fade in all non-shared Hero details slightly after launch so flying words travel across clean cream
+        timers.push(window.setTimeout(function () {
+          body.classList.remove('is-hero-morphing');
+        }, 440));
+
+        // ATOMIC same-frame handoff right as clones finish landing — ZERO double-text flash!
+        timers.push(window.setTimeout(function () {
+          body.classList.remove('is-dst-hidden');
+          body.classList.add('is-dst-swap');
+          if (flipStage && flipStage.parentNode) {
+            flipStage.parentNode.removeChild(flipStage);
+          }
+          flipStage = null;
+          dstFoils.forEach(function (el) { el.style.animationPlayState = ''; });
+          envStage.hidden = true;
+          isAnimatingOpen = false;
+
+          // Clean up temporary morph flags on next frame after swap renders
+          requestAnimationFrame(function () {
+            body.classList.remove('is-morph-measure', 'is-dst-swap');
+            if (envStage) envStage.classList.remove('is-morphing');
+          });
+        }, FLIGHT_MS + 30));
+      });
+    });
+  }
+
   function runFiveActOpening(withMusic) {
     if (!envStage || isAnimatingOpen) return;
     isAnimatingOpen = true;
     clearTimers();
+    clearFlipStage();
 
     // Act 1 (0ms): Wax seal breaks, flashes gold, bursts petals & music fades in
     if (openBtn) {
@@ -358,32 +507,23 @@
     envStage.classList.add('is-act-1');
     if (withMusic) playMusic();
 
-    // Act 2 (260ms): Heavy cotton top flap hinges open revealing damask liner
+    // Act 2 (280ms): Euro-curve wedding flap hinges smoothly open revealing upright damask liner
     timers.push(window.setTimeout(function () {
       envStage.classList.add('is-act-2');
-    }, 260));
+    }, 280));
 
-    // Act 3 (940ms): Letter slides completely upward clear while envelope drops lower
+    // Act 3 (1060ms): Card glides physically straight up out of the folded pocket
     timers.push(window.setTimeout(function () {
       envStage.classList.add('is-act-3');
-    }, 940));
+    }, 1060));
 
-    // Act 4 (1950ms): Envelope softly drops away; letter centers & breathes forward
+    // Act 4 (1920ms): Card glides forward & rests centered briefly
     timers.push(window.setTimeout(function () {
       envStage.classList.add('is-act-4');
-    }, 1950));
+    }, 1920));
 
-    // Act 5 (3100ms): Letter expands softly while crimson backdrop dissolves into live Hero
-    timers.push(window.setTimeout(function () {
-      envStage.classList.add('is-act-5', 'is-dissolve');
-      unlockPage();
-    }, 3100));
-
-    // Final cleanup (4150ms): remove dialog from layout after full dissolve finishes
-    timers.push(window.setTimeout(function () {
-      envStage.hidden = true;
-      isAnimatingOpen = false;
-    }, 4150));
+    // Act 5 (2720ms): Shared-element FLIP morph — exact words fly straight into Hero slots!
+    timers.push(window.setTimeout(launchHeroMorph, 2720));
   }
 
   function replayEnvelope() {
