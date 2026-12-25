@@ -761,48 +761,30 @@
   tick();
   window.setInterval(tick, 1000);
 
-  /* ---------- Calendar Download (.ics) ---------- */
-  function icsEsc(str) {
-    return String(str).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\r?\n/g, '\\n');
-  }
-
-  function buildIcs() {
-    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-    var desc =
+  /* ---------- Open Calendar Directly (No Download Prompt on Chrome) ---------- */
+  var GCAL_URL = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Nikah of Muhsina & Aqheel Ahamed')
+    + '&dates=20261228T060000Z%2F20261228T090000Z'
+    + '&details=' + encodeURIComponent(
       'Nikah at 11:30 AM IST, Monday, 28 December 2026 (19 Rajab 1448 AH).\n' +
       'Muhsina, daughter of Mr. & Mrs. Sidheek, Koppath House, Thrithala, Palakkad, ' +
       'weds Aqheel Ahamed, son of Mr. Abdul Rahim & Mrs. Zeenath, Thalappil House, Nilambur R.S, Malappuram.\n' +
-      'Sharing Happiness: Mufeeda & Najeeha.';
-    var lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0',
-      'PRODID:-//Muhsina and Aqheel Ahamed//Nikah Invitation//EN',
-      'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-      'BEGIN:VEVENT',
-      'UID:nikah-muhsina-aqheel-20261228@invitation',
-      'DTSTAMP:' + stamp,
-      'DTSTART:20261228T060000Z', 'DTEND:20261228T090000Z',
-      'SUMMARY:' + icsEsc('Nikah of Muhsina & Aqheel Ahamed'),
-      'LOCATION:' + icsEsc('MKM Convention Centre, Aloor, Kerala'),
-      'DESCRIPTION:' + icsEsc(desc),
-      'BEGIN:VALARM', 'ACTION:DISPLAY',
-      'DESCRIPTION:' + icsEsc('Nikah of Muhsina & Aqheel Ahamed today'),
-      'TRIGGER:-P1D', 'END:VALARM',
-      'END:VEVENT', 'END:VCALENDAR'
-    ];
-    return new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
-  }
+      'Sharing Happiness: Mufeeda & Najeeha.'
+    )
+    + '&location=' + encodeURIComponent('MKM Convention Centre, Aloor, Kerala');
+  var isIOSSafari = /iP(ad|hone|od)/.test(navigator.userAgent)
+    && /Safari/.test(navigator.userAgent)
+    && !/(CriOS|FxiOS|EdgiOS|OPiOS)/.test(navigator.userAgent);
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-ics]'), function (btn) {
     btn.addEventListener('click', function () {
-      var url = URL.createObjectURL(buildIcs());
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'nikah-muhsina-aqheel-28-dec-2026.ics';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-      toast('Calendar invite downloaded. Open it to add the Nikah.');
+      if (isIOSSafari) {
+        window.location.href = 'event.ics';
+        toast('Opening Calendar…');
+      } else {
+        window.open(GCAL_URL, '_blank', 'noopener');
+        toast('Opening Google Calendar…');
+      }
     });
   });
 
